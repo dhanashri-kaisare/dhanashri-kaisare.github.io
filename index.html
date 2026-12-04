@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhanashri Govind Kaisare | AI & Data Engineer</title>
+  <meta name="description" content="Portfolio of Dhanashri Govind Kaisare — AI & Data Engineer building production RAG systems, SQL analytics pipelines, and guarded Text-to-SQL applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #161f33;
+      --border: #1f2937;
+      --border-accent: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .logo {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero {
+      padding: 84px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green-bg);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #090d16;
+    }
+    .btn-primary:hover {
+      background: #7dd3fc;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-accent);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    /* Proof Strip */
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .proof-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .proof-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 36px;
+      max-width: 680px;
+    }
+
+    /* Flagship Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .project-card:hover {
+      border-color: var(--border-accent);
+    }
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .project-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+    .project-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+    .project-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .link-chip {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-accent);
+      background: #0f172a;
+      transition: all 0.15s ease;
+    }
+    .link-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .link-chip.live {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.4);
+      color: #7dd3fc;
+    }
+    .project-summary {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 0.98rem;
+    }
+    .highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .highlights li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 0.93rem;
+      color: #cbd5e1;
+    }
+    .highlights li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tech-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: #0b0f19;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .skill-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .skill-box h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* Education & Credentials */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .edu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .edu-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .edu-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+    .edu-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Footer */
+    footer {
+      padding: 48px 0 64px;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .copyright {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 48px; }
+      .project-card { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-dot"></span> Dhanashri Kaisare</a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Tech Stack</a>
+        <a href="#background">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="status-pill">● Open to AI Engineer, Data Analyst &amp; Python/SQL Roles (Bengaluru / Hyderabad / Remote)</div>
+      <h1>Building reliable <span class="gradient-text">AI &amp; Data Systems</span> backed by verifiable metrics.</h1>
+      <p class="hero-sub">
+        I'm <strong>Dhanashri Govind Kaisare</strong>, an Information Science Engineering graduate (8.6 CGPA). I build end-to-end data pipelines, guarded Text-to-SQL analytics engines, and hybrid Retrieval-Augmented Generation (RAG) applications deployed with automated CI data contracts.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Flagship Projects ↓</a>
+        <a href="https://github.com/dhanashri-kaisare" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile ↗</a>
+        <a href="Dhanashri_Kaisare_Resume.pdf" target="_blank" class="btn btn-secondary">Download Resume ↗</a>
+      </div>
+
+      <div class="proof-grid">
+        <div class="proof-card">
+          <div class="proof-num">42 Months</div>
+          <div class="proof-label">Gap-free NPCI UPI time-series &amp; 50-bank reliability warehouse</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-num">93.3% (14/15)</div>
+          <div class="proof-label">Text-to-SQL query benchmark with 100% write/DDL attack blocking</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-num">Hybrid RAG</div>
+          <div class="proof-label">BM25 + FAISS dense retrieval with Cross-Encoder reranking</div>
+        </div>
+        <div class="proof-card">
+          <div class="proof-num">CI Verified</div>
+          <div class="proof-label">Automated pytest data contracts on DuckDB &amp; PostgreSQL</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-tag">01 // Engineering Work</div>
+      <h2>Flagship Production Projects</h2>
+      <p class="section-desc">End-to-end systems engineered with reproducible pipelines, empirical benchmarks, and live cloud deployments.</p>
+
+      <div class="project-list">
+        <!-- PROJECT 1 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Data Engineering · SQL Analytics · Guarded Text-to-SQL</span>
+              <h3 class="project-title">UPI Payments &amp; Bank Reliability Intelligence Platform</h3>
+            </div>
+            <div class="project-links">
+              <a href="https://upi-payments-intelligence-8m6fxpcy5s7wsgf4aoen2b.streamlit.app/" target="_blank" rel="noopener" class="link-chip live">Live Dashboard ↗</a>
+              <a href="https://github.com/dhanashri-kaisare/upi-payments-intelligence" target="_blank" rel="noopener" class="link-chip">Source Code ↗</a>
+            </div>
+          </div>
+          <p class="project-summary">
+            An end-to-end financial analytics warehouse and natural-language SQL assistant built on official NPCI monthly UPI statistics (Jun 2023 – Nov 2026) and remitter-bank ecosystem reliability reports.
+          </p>
+          <ul class="highlights">
+            <li><strong>Idempotent ETL &amp; Gap-Free Calendar:</strong> Engineered schema-validated ingestion (<code>etl.py</code>, <code>etl_banks.py</code>) with quarantine tables (<code>etl_rejects</code>) and a gap-free <code>dim_month</code> calendar so window functions (<code>LAG</code>, rolling averages) never compare non-adjacent months.</li>
+            <li><strong>50-Bank Technical Decline &amp; UDIR Analytics:</strong> Built volume-weighted national benchmarks, Tukey-rule outlier detection (flagging material TD% outliers like SBI at 1.09% and IPPB at 1.15% vs 0.46% national TD), and interactive Plotly heatmaps.</li>
+            <li><strong>Multi-Layer Read-Only Text-to-SQL:</strong> Enforced AST/regex SQL guardrails (<code>sql_guard.py</code>), query wrapping row caps, 3000ms statement timeouts, and a least-privilege Neon PostgreSQL role—achieving <strong>14/15 (93.3%)</strong> analytical pass rate and <strong>100% write/DDL rejection</strong>.</li>
+            <li><strong>Dual-Engine CI/CD:</strong> Automated <code>pytest</code> data contracts verifying schema, row reconciliation, and SQL parity across both DuckDB and PostgreSQL in GitHub Actions.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">PostgreSQL (Neon)</span>
+            <span class="tech-pill">DuckDB</span>
+            <span class="tech-pill">SQLAlchemy</span>
+            <span class="tech-pill">Groq LLM</span>
+            <span class="tech-pill">Streamlit</span>
+            <span class="tech-pill">Plotly</span>
+            <span class="tech-pill">GitHub Actions</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Generative AI · Hybrid Search · Citation Verification</span>
+              <h3 class="project-title">Enterprise Document RAG &amp; Hallucination-Guarded QA</h3>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/dhanashri-kaisare/enterprise-document-rag" target="_blank" rel="noopener" class="link-chip">Source Code &amp; Demo ↗</a>
+            </div>
+          </div>
+          <p class="project-summary">
+            A multi-document Retrieval-Augmented Generation system built to answer technical and policy queries strictly from uploaded PDFs with verifiable page-level citations and explicit abstention when evidence is missing.
+          </p>
+          <ul class="highlights">
+            <li><strong>Hybrid Retrieval + Reranking Pipeline:</strong> Combined dense semantic vector search (FAISS + Hugging Face embeddings) with sparse lexical matching (BM25) and Cross-Encoder reranking to improve precision on exact IDs, clauses, and domain terminology.</li>
+            <li><strong>Grounded Citations &amp; Refusal Guardrails:</strong> Designed structured prompt constraints requiring source chunk attribution and calibrated confidence thresholds so the assistant refuses out-of-context queries instead of fabricating answers.</li>
+            <li><strong>Modular API &amp; Interactive Interface:</strong> Built decoupled ingestion, retrieval, and FastAPI/Streamlit serving layers for clean local testing and cloud deployment.</li>
+          </ul>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">LangChain</span>
+            <span class="tech-pill">FAISS</span>
+            <span class="tech-pill">BM25</span>
+            <span class="tech-pill">Hugging Face</span>
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">Streamlit</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Multi-Agent Orchestration · Tool Use</span>
+              <h3 class="project-title">Self-Reviewing Technical Content Agent (LangGraph)</h3>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/dhanashri-kaisare" target="_blank" rel="noopener" class="link-chip">View on GitHub ↗</a>
+            </div>
+          </div>
+          <p class="project-summary">
+            A stateful multi-agent workflow built with LangGraph that researches live technical topics via web search, drafts structured posts, and runs an automated critic loop to refine clarity and factual grounding.
+          </p>
+          <div class="tech-row">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">LangGraph</span>
+            <span class="tech-pill">Tavily Search API</span>
+            <span class="tech-pill">Prompt Engineering</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-tag">02 // Technical Toolkit</div>
+      <h2>Core Skills &amp; Stack</h2>
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Programming &amp; Backend</h3>
+          <div class="tech-row">
+            <span class="tech-pill">Python (OOP, DSA)</span>
+            <span class="tech-pill">FastAPI</span>
+            <span class="tech-pill">Flask</span>
+            <span class="tech-pill">REST APIs</span>
+            <span class="tech-pill">Git &amp; GitHub</span>
+            <span class="tech-pill">GitHub Actions CI</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Databases &amp; SQL Analytics</h3>
+          <div class="tech-row">
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">MySQL / Oracle SQL</span>
+            <span class="tech-pill">DuckDB</span>
+            <span class="tech-pill">CTEs &amp; Window Functions</span>
+            <span class="tech-pill">Schema Design</span>
+            <span class="tech-pill">ETL Data Contracts</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Generative AI &amp; ML</h3>
+          <div class="tech-row">
+            <span class="tech-pill">RAG Pipelines</span>
+            <span class="tech-pill">LangChain &amp; LangGraph</span>
+            <span class="tech-pill">FAISS &amp; Embeddings</span>
+            <span class="tech-pill">Text-to-SQL Guardrails</span>
+            <span class="tech-pill">Scikit-learn</span>
+          </div>
+        </div>
+        <div class="skill-box">
+          <h3>Data Analysis &amp; BI</h3>
+          <div class="tech-row">
+            <span class="tech-pill">Pandas</span>
+            <span class="tech-pill">NumPy</span>
+            <span class="tech-pill">Power BI (DAX)</span>
+            <span class="tech-pill">Plotly</span>
+            <span class="tech-pill">Streamlit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="background">
+      <div class="section-tag">03 // Education &amp; Training</div>
+      <h2>Academic Background</h2>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-meta">2022 – 2026 · CGPA: 8.6 / 10</div>
+          <div class="edu-title">B.E. in Information Science &amp; Engineering</div>
+          <div class="edu-sub">Shree Devi Institute of Technology, Mangalore (VTU) · 3rd Place at SANKALP'24 Interdepartmental Tech Competition</div>
+        </div>
+        <div class="edu-card">
+          <div class="edu-meta">Feb 2026 – Aug 2026 · Certified</div>
+          <div class="edu-title">Data Science &amp; AI Development Training</div>
+          <div class="edu-sub">QSpiders, Bengaluru — Intensive hands-on training in Python, SQL, Machine Learning, and Analytics</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="container">
+    <div class="section-tag">04 // Get In Touch</div>
+    <h2>Let's Connect</h2>
+    <p class="section-desc" style="margin: 0 auto 20px;">
+      Actively interviewing for entry-level AI Engineer, Data Analyst, and Software/Data Engineering roles in Bengaluru, Hyderabad, or remote teams.
+    </p>
+    <div class="footer-links">
+      <a href="mailto:YOUR_EMAIL@gmail.com" class="btn btn-primary">Email Me ↗</a>
+      <a href="https://github.com/dhanashri-kaisare" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/dhanashri-kaisare" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn ↗</a>
+    </div>
+    <p class="copyright">© 2026 Dhanashri Govind Kaisare · Built &amp; hosted on GitHub Pages</p>
+  </footer>
+
+</body>
+</html>
