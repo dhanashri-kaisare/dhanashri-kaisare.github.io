@@ -528,29 +528,35 @@
         </article>
 
         <!-- PROJECT 3 -->
-        <!-- PROJECT 3 -->
-<article class="project-card">
-  <div class="project-top">
-    <div>
-      <span class="project-badge">Multi-Agent Orchestration · Tool Use</span>
-      <h3 class="project-title">Self-Reviewing Technical Content Agent (LangGraph)</h3>
-    </div>
-    <div class="project-links">
-      <a href="https://linkedin-post-generator-xmmhe6yky7nailagabfejw.streamlit.app/" target="_blank" rel="noopener" class="link-chip">Live Demo ↗</a>
-      <a href="https://github.com/dhanashri-kaisare/linkedin-post-generator" target="_blank" rel="noopener" class="link-chip">View on GitHub ↗</a>
-    </div>
-  </div>
-  <p class="project-summary">Bounded LangGraph agent that researches with Tavily, drafts LinkedIn posts, and runs a Pydantic Critic loop to catch hallucinations before publishing. Caught fake "3-5x slower" latency claims and passed at 10/10 Grounding.</p>
+        <article class="project-card">
+          <div class="project-top">
+            <div>
+              <span class="project-badge">Multi-Agent Orchestration · Reflection Guardrails · CI</span>
+              <h3 class="project-title">Self-Reviewing Technical Content Agent (LangGraph)</h3>
+            </div>
+            <div class="project-links">
+              <a href="https://linkedin-post-generator-xmmhe6yky7nailagabfejw.streamlit.app/" target="_blank" rel="noopener" class="link-chip live">Live Demo ↗</a>
+              <a href="https://github.com/dhanashri-kaisare/linkedin-post-generator" target="_blank" rel="noopener" class="link-chip">Source Code ↗</a>
+            </div>
+          </div>
+          <p class="project-summary">
+            A bounded, reflection-driven multi-agent system built with LangGraph, Groq, and Tavily Search that researches technical topics, drafts LinkedIn posts, and enforces a deterministic Critic audit loop before publishing.
+          </p>
+          <ul class="highlights">
+            <li><strong>Pydantic Rubric &amp; Deterministic Pass Gate:</strong> Enforced structured Critic scoring (<code>CritiqueResult</code>) requiring Factual Grounding ≥ 8/10, Hook Clarity ≥ 8/10, Actionability ≥ 8/10, and zero unsupported claims.</li>
+            <li><strong>Verified Hallucination Catching:</strong> Caught and stripped unverified latency claims (<em>"3–5x slower"</em>) on Iteration 1, revising against Tavily snippets to pass at <strong>10/10 Factual Grounding</strong> and <strong>9/10 Hook Clarity</strong>.</li>
+            <li><strong>Bounded Loop &amp; Offline CI Suite:</strong> Hard-capped revision cycles via conditional graph routing and automated offline <code>pytest</code> workflow tests in GitHub Actions.</li>
+          </ul>
           <div class="tech-row">
             <span class="tech-pill">Python</span>
             <span class="tech-pill">LangGraph</span>
-            <span class="tech-pill">Tavily Search API</span>
-            <span class="tech-pill">Prompt Engineering</span>
+            <span class="tech-pill">Pydantic</span>
+            <span class="tech-pill">Groq LLM</span>
+            <span class="tech-pill">Tavily Search</span>
+            <span class="tech-pill">Streamlit</span>
+            <span class="tech-pill">GitHub Actions</span>
           </div>
         </article>
-      </div>
-    </section>
-
     <!-- SKILLS -->
     <section id="skills">
       <div class="section-tag">02 // Technical Toolkit</div>
