@@ -497,11 +497,12 @@
         </article>
 
         <!-- PROJECT 2 -->
+       <!-- PROJECT 2 -->
         <article class="project-card">
           <div class="project-top">
             <div>
-              <span class="project-badge">Generative AI · Hybrid Search · Citation Verification</span>
-              <h3 class="project-title">Enterprise Document RAG &amp; Hallucination-Guarded QA</h3>
+              <span class="project-badge">Agentic Corrective RAG · Hybrid Retrieval · LLM-as-a-Judge CI</span>
+              <h3 class="project-title">Enterprise Policy Intelligence &amp; Agentic RAG Auditor</h3>
             </div>
             <div class="project-links">
               <a href="https://enterprise-document-rag-ce4wprwzhim9blao8k53g8.streamlit.app/" target="_blank" rel="noopener" class="link-chip live">Live Demo ↗</a>
@@ -509,21 +510,21 @@
             </div>
           </div>
           <p class="project-summary">
-            A multi-document Retrieval-Augmented Generation system built to answer technical and policy queries strictly from uploaded PDFs with verifiable page-level citations and explicit abstention when evidence is missing.
+            An end-to-end Agentic Corrective RAG (CRAG) system built with LangGraph, FastAPI, FAISS, BM25, and Cross-Encoder reranking—achieving a <strong>94.3% pass rate (33/35)</strong> and <strong>100% unanswerable refusal rate (15/15)</strong> with zero hallucinations.
           </p>
           <ul class="highlights">
-            <li><strong>Hybrid Retrieval + Reranking Pipeline:</strong> Combined dense semantic vector search (FAISS + Hugging Face embeddings) with sparse lexical matching (BM25) and Cross-Encoder reranking to improve precision on exact IDs, clauses, and domain terminology.</li>
-            <li><strong>Grounded Citations &amp; Refusal Guardrails:</strong> Designed structured prompt constraints requiring source chunk attribution and calibrated confidence thresholds so the assistant refuses out-of-context queries instead of fabricating answers.</li>
-            <li><strong>Modular API &amp; Interactive Interface:</strong> Built decoupled ingestion, retrieval, and FastAPI/Streamlit serving layers for clean local testing and cloud deployment.</li>
+            <li><strong>LangGraph Corrective RAG Loop:</strong> Orchestrated a stateful <code>Retrieve → Grade → Rewrite → Synthesize</code> workflow that audits chunk sufficiency and automatically rewrites queries with enterprise policy synonyms before answering.</li>
+            <li><strong>Two-Stage Hybrid Retrieval &amp; Page Citations:</strong> Fused dense semantic search (FAISS) and sparse lexical search (BM25) via Reciprocal Rank Fusion (RRF), refined by Cross-Encoder reranking with 1-indexed page citations.</li>
+            <li><strong>LLM-as-a-Judge CI/CD Gate:</strong> Automated a 35-case faithfulness and correctness benchmark in GitHub Actions enforcing an 85%+ quality gate alongside live cross-document conflict detection.</li>
           </ul>
           <div class="tech-row">
             <span class="tech-pill">Python</span>
-            <span class="tech-pill">LangChain</span>
-            <span class="tech-pill">FAISS</span>
-            <span class="tech-pill">BM25</span>
-            <span class="tech-pill">Hugging Face</span>
+            <span class="tech-pill">LangGraph</span>
+            <span class="tech-pill">FAISS &amp; BM25</span>
+            <span class="tech-pill">Cross-Encoder</span>
             <span class="tech-pill">FastAPI</span>
             <span class="tech-pill">Streamlit</span>
+            <span class="tech-pill">GitHub Actions</span>
           </div>
         </article>
 
