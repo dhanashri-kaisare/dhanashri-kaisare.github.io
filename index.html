@@ -482,7 +482,7 @@
           <ul class="highlights">
             <li><strong>Idempotent ETL &amp; Gap-Free Calendar:</strong> Engineered schema-validated ingestion (<code>etl.py</code>, <code>etl_banks.py</code>) with quarantine tables (<code>etl_rejects</code>) and a gap-free <code>dim_month</code> calendar so window functions (<code>LAG</code>, rolling averages) never compare non-adjacent months.</li>
             <li><strong>50-Bank Technical Decline &amp; UDIR Analytics:</strong> Built volume-weighted national benchmarks, Tukey-rule outlier detection (flagging material TD% outliers like SBI at 1.09% and IPPB at 1.15% vs 0.46% national TD), and interactive Plotly heatmaps.</li>
-            <li><strong>Multi-Layer Read-Only Text-to-SQL:</strong> Enforced AST/regex SQL guardrails (<code>sql_guard.py</code>), query wrapping row caps, 3000ms statement timeouts, and a least-privilege Neon PostgreSQL role—achieving <strong>14/15 (93.3%)</strong> analytical pass rate and <strong>100% write/DDL rejection</strong>.</li>
+            <li><strong>Multi-Layer Read-Only Text-to-SQL:</strong> Enforced regex-based SQL guardrails (<code>sql_guard.py</code>), query wrapping row caps, 3000ms statement timeouts, and a least-privilege Neon PostgreSQL role—achieving <strong>14/15 (93.3%)</strong> analytical pass rate and <strong>100% write/DDL rejection</strong>.</li>
             <li><strong>Dual-Engine CI/CD:</strong> Automated <code>pytest</code> data contracts verifying schema, row reconciliation, and SQL parity across both DuckDB and PostgreSQL in GitHub Actions.</li>
           </ul>
           <div class="tech-row">
@@ -558,6 +558,36 @@
             <span class="tech-pill">GitHub Actions</span>
           </div>
         </article>
+        <article class="project-card">
+  <div class="project-top">
+    <span class="project-badge">Machine Learning · Regression · SQL Validation</span>
+  </div>
+  <h3 class="project-title">Bengaluru Real Estate Valuation &amp; SQL Intelligence</h3>
+  <p class="project-hook">
+    An end-to-end supervised regression and DuckDB SQL analytics pipeline turning 13,320 raw Bengaluru listings into calibrated property valuations with 10th–90th percentile uncertainty intervals.
+  </p>
+  <div class="stat-strip">
+    <span><strong>0.832 CV R²</strong> (0.855 Holdout, Linear Regression)</span>
+    <span><strong>₹17.4 L MAE</strong> (vs. ₹52.4 L baseline)</span>
+    <span><strong>7,286 listings</strong> after domain cleaning</span>
+  </div>
+  <ul class="project-bullets">
+    <li>
+      <strong>Domain-Aware Cleaning:</strong> Parsed range-based areas, grouped rare localities, and enforced price-per-sq-ft and 300 sq ft/BHK domain rules across 13,320 listings.
+    </li>
+    <li>
+      <strong>Honest 5-Fold CV &amp; Uncertainty Ranges:</strong> Benchmarked Baseline, Linear Regression, Random Forest, and Gradient Boosting via 5-fold CV, pairing the winning linear model with tree-ensemble 10th–90th percentile intervals.
+    </li>
+    <li>
+      <strong>Live DuckDB SQL &amp; CI Contracts:</strong> Executed locality and BHK market queries directly via DuckDB and validated data contracts with automated <code>pytest</code> GitHub Actions checks.
+    </li>
+  </ul>
+  <div class="project-links">
+    <a href="https://housepriceprediction-qmspzn8naktbtpnjtytfsq.streamlit.app/" target="_blank" rel="noopener" class="chip-link chip-primary">Live Demo ↗</a>
+    <a href="https://github.com/dhanashri-kaisare/House_Price_Prediction" target="_blank" rel="noopener" class="chip-link">Source Code ↗</a>
+    <a href="https://github.com/dhanashri-kaisare/House_Price_Prediction/blob/main/queries.sql" target="_blank" rel="noopener" class="chip-link">SQL Queries ↗</a>
+  </div>
+</article>
     <!-- SKILLS -->
     <section id="skills">
       <div class="section-tag">02 // Technical Toolkit</div>
